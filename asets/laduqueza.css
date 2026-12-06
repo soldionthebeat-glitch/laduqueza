@@ -2549,3 +2549,47 @@ section h2::after {
 @media (max-width: 600px) {
   .promo-foto { height: 240px; }
 }
+
+/* Fotos en cartel pan dulce */
+.cartel-pandulce-fotos {
+  margin: 28px auto 6px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 980px;
+}
+.cartel-pandulce-foto {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 2px solid rgba(255, 230, 167, 0.55);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  background: rgba(255,255,255,0.08);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cartel-pandulce-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cartel-pandulce-foto:nth-child(1) { --rot: -2.5deg; }
+.cartel-pandulce-foto:nth-child(2) { --rot: 1.8deg; }
+.cartel-pandulce-foto:nth-child(3) { --rot: -1.5deg; }
+.cartel-pandulce-foto:nth-child(4) { --rot: 2.2deg; }
+.cartel-pandulce-foto:nth-child(5) { --rot: -1.8deg; }
+.cartel-pandulce-foto:nth-child(6) { --rot: 2.5deg; }
+.cartel-pandulce-foto:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+}
+
+@media (max-width: 980px) {
+  .cartel-pandulce-fotos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .cartel-pandulce-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cartel-pandulce-foto { --rot: 0deg; }
+}
