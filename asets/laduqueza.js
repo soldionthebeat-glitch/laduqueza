@@ -74,7 +74,7 @@ function obtenerFechaMinimaEntrega() {
   fecha.setHours(0, 0, 0, 0);
   let diasHabiles = 0;
 
-  while (diasHabiles < 2) {
+  while (diasHabiles < 1) {
     fecha.setDate(fecha.getDate() + 1);
     if (esDiaHabil(fecha)) diasHabiles++;
   }
@@ -101,7 +101,7 @@ function validarFechaEntrega(valorFecha) {
 
   const minima = obtenerFechaMinimaEntrega();
   if (fecha < minima) {
-    return 'Los pedidos requieren anticipo de 2 días hábiles. Fecha mínima: ' +
+    return 'Los pedidos requieren anticipo de 1 día hábil. Fecha mínima: ' +
       minima.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
   }
 
@@ -160,7 +160,7 @@ function initFormPedido() {
 
   if (avisoFecha) {
     avisoFecha.textContent =
-      'Entregas de lunes a sábado. Anticipo mínimo de 2 días hábiles. ' +
+      'Entregas de lunes a sábado. Anticipo mínimo de 1 día hábil. ' +
       'Primera fecha disponible: ' +
       minima.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
   }
